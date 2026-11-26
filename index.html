@@ -3,227 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart TV Dashboard</title>
+<title>Samsung TV Premium Dashboard</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", Arial, sans-serif;
+:root{
+    --bg1:#0f172a;
+    --bg2:#1e293b;
+    --glass:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.15);
+    --text:#ffffff;
+    --accent:#38bdf8;
 }
 
-body {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: white;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+body{
+    font-family:"Segoe UI",sans-serif;
+    color:white;
+    overflow:hidden;
+    width:100vw;
+    height:100vh;
+    background:
+        radial-gradient(circle at top right,#2563eb 0%,transparent 30%),
+        radial-gradient(circle at bottom left,#7c3aed 0%,transparent 30%),
+        linear-gradient(135deg,var(--bg1),var(--bg2));
 }
 
-.clock {
-    font-size: clamp(100px, 12vw, 220px);
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-shadow: 0 0 30px rgba(255,255,255,0.15);
+#ambient{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 30%,rgba(56,189,248,.15),transparent 25%),
+    radial-gradient(circle at 80% 70%,rgba(168,85,247,.15),transparent 25%);
+    filter:blur(40px);
+    animation:pulse 10s infinite alternate;
 }
 
-.date {
-    margin-top: 10px;
-    font-size: clamp(24px, 2vw, 40px);
-    color: #cbd5e1;
-    margin-bottom: 60px;
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
 }
 
-.apps {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(160px, 240px));
-    gap: 25px;
+.dashboard{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:24px;
+    padding:30px;
+    height:100vh;
 }
 
-.app {
-    height: 150px;
-    border: 2px solid rgba(255,255,255,0.15);
-    border-radius: 20px;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(8px);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 28px;
-    font-weight: 600;
-    cursor: pointer;
-
-    transition: all .25s ease;
+.left{
+    display:flex;
+    flex-direction:column;
 }
 
-.app:hover,
-.app.active {
-    transform: scale(1.08);
-    border-color: #60a5fa;
-    box-shadow: 0 0 30px rgba(96,165,250,.45);
+.right{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
 }
 
-.youtube {
-    color: #ff4444;
+.glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);
+    border-radius:24px;
 }
 
-.netflix {
-    color: #e50914;
+.header{
+    padding:40px;
+    margin-bottom:25px;
 }
 
-.spotify {
-    color: #1db954;
+.clock{
+    font-size:140px;
+    font-weight:700;
+    line-height:1;
 }
 
-.tidal {
-    color: #ffffff;
+.date{
+    font-size:30px;
+    opacity:.9;
 }
 
-.canal {
-    color: #00bfff;
+.weather{
+    margin-top:15px;
+    font-size:24px;
+    color:#cbd5e1;
 }
 
-.footer {
-    position: absolute;
-    bottom: 20px;
-    color: #94a3b8;
-    font-size: 18px;
+.apps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
 }
 
-@media (max-width: 1400px) {
-    .apps {
-        grid-template-columns: repeat(3, 220px);
-    }
+.tile{
+    height:150px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    transition:.25s;
+    font-size:24px;
+    text-align:center;
 }
 
-@media (max-width: 900px) {
-    .apps {
-        grid-template-columns: repeat(2, 200px);
-    }
+.tile:hover,
+.tile.active{
+    transform:scale(1.05);
+    border-color:var(--accent);
+    box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.tile .icon{
+    font-size:46px;
+    margin-bottom:8px;
+}
+
+.panel{
+    padding:20px;
+}
+
+.panel-title{
+    margin-bottom:18px;
+    font-size:22px;
+    font-weight:600;
+}
+
+.device{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.status-on{
+    color:#22c55e;
+}
+
+.status-off{
+    color:#ef4444;
+}
+
+.camera{
+    height:250px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    color:#94a3b8;
+}
+
+.footer{
+    position:absolute;
+    bottom:15px;
+    left:30px;
+    font-size:14px;
+    color:#94a3b8;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div id="ambient"></div>
 
-    <div id="clock" class="clock">00:00</div>
-    <div id="date" class="date">Ładowanie...</div>
+<div class="dashboard">
 
-    <div class="apps">
+<div class="left">
 
-        <div class="app youtube active"
-             data-url="https://www.youtube.com/tv">
-            YouTube
-        </div>
+<div class="glass header">
 
-        <div class="app netflix"
-             data-url="https://www.netflix.com">
-            Netflix
-        </div>
+<div id="clock" class="clock">00:00</div>
 
-        <div class="app spotify"
-             data-url="https://open.spotify.com">
-            Spotify
-        </div>
+<div id="date" class="date">
+Ładowanie...
+</div>
 
-        <div class="app tidal"
-             data-url="https://listen.tidal.com">
-            Tidal
-        </div>
+<div id="weather" class="weather">
+🌤️ Pogoda niedostępna
+</div>
 
-        <div class="app canal"
-             data-url="https://www.canalplus.com">
-            CANAL+
-        </div>
+</div>
 
-    </div>
+<div class="apps">
+
+<div class="glass tile active" data-url="https://www.youtube.com/tv">
+<div class="icon">▶️</div>
+<div>YouTube</div>
+</div>
+
+<div class="glass tile" data-url="https://www.netflix.com">
+<div class="icon">🎬</div>
+<div>Netflix</div>
+</div>
+
+<div class="glass tile" data-url="https://open.spotify.com">
+<div class="icon">🎵</div>
+<div>Spotify</div>
+</div>
+
+<div class="glass tile" data-url="https://listen.tidal.com">
+<div class="icon">🔊</div>
+<div>Tidal</div>
+</div>
+
+<div class="glass tile" data-url="https://www.canalplus.com">
+<div class="icon">📺</div>
+<div>CANAL+</div>
+</div>
+
+<div class="glass tile" data-url="https://www.primevideo.com">
+<div class="icon">🎥</div>
+<div>Prime Video</div>
+</div>
+
+<div class="glass tile" data-url="https://www.disneyplus.com">
+<div class="icon">⭐</div>
+<div>Disney+</div>
+</div>
+
+<div class="glass tile" id="homeAssistantTile">
+<div class="icon">🏠</div>
+<div>Home Assistant</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="glass panel">
+
+<div class="panel-title">
+🏠 Home Assistant
+</div>
+
+<div class="device">
+<span>💡 Salon</span>
+<span id="lightState" class="status-on">ON</span>
+</div>
+
+<div class="device">
+<span>🌡️ Temperatura</span>
+<span id="tempValue">-- °C</span>
+</div>
+
+<div class="device">
+<span>🚪 Brama</span>
+<span id="gateState">--</span>
+</div>
+
+<div class="device">
+<span>⚡ PV</span>
+<span id="pvPower">-- W</span>
+</div>
+
+</div>
+
+<div class="glass camera">
+📷 Podgląd kamery
+</div>
+
+</div>
 
 </div>
 
 <div class="footer">
-    Smart TV Dashboard
+Samsung TV Premium Dashboard + Home Assistant
 </div>
 
 <script>
-const clock = document.getElementById('clock');
-const dateElement = document.getElementById('date');
 
-function updateTime() {
-    const now = new Date();
+/***********************
+ HOME ASSISTANT
+************************/
 
-    clock.textContent =
-        now.toLocaleTimeString('pl-PL', {
-            hour: '2-digit',
-            minute: '2-digit'
-        });
+const HA_URL = "http://192.168.1.10:8123";
+const HA_TOKEN = "WKLEJ_SWOJ_LONG_LIVED_TOKEN";
 
-    dateElement.textContent =
-        now.toLocaleDateString('pl-PL', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
+/***********************
+ ZEGAR
+************************/
+
+function updateClock(){
+
+const now = new Date();
+
+document.getElementById('clock').innerText =
+now.toLocaleTimeString(
+'pl-PL',
+{
+hour:'2-digit',
+minute:'2-digit'
+}
+);
+
+document.getElementById('date').innerText =
+now.toLocaleDateString(
+'pl-PL',
+{
+weekday:'long',
+day:'numeric',
+month:'long',
+year:'numeric'
+}
+);
+
 }
 
-updateTime();
-setInterval(updateTime, 1000);
+setInterval(updateClock,1000);
+updateClock();
 
-const apps = document.querySelectorAll('.app');
-let selectedIndex = 0;
+/***********************
+ HOME ASSISTANT API
+************************/
 
-function setActive(index) {
-    apps.forEach(a => a.classList.remove('active'));
-    apps[index].classList.add('active');
-    selectedIndex = index;
+async function getState(entity){
+
+try{
+
+const response = await fetch(
+`${HA_URL}/api/states/${entity}`,
+{
+headers:{
+Authorization:`Bearer ${HA_TOKEN}`,
+"Content-Type":"application/json"
+}
+});
+
+return await response.json();
+
+}catch(error){
+
+console.log(error);
+return null;
+
 }
 
-document.addEventListener('keydown', e => {
+}
 
-    switch(e.key) {
+async function refreshHA(){
 
-        case 'ArrowRight':
-            setActive((selectedIndex + 1) % apps.length);
-            break;
+const temp =
+await getState("sensor.temperature");
 
-        case 'ArrowLeft':
-            setActive(
-                (selectedIndex - 1 + apps.length) % apps.length
-            );
-            break;
+if(temp){
+document.getElementById("tempValue").innerText =
+temp.state + " °C";
+}
 
-        case 'Enter':
-            const url = apps[selectedIndex].dataset.url;
-            window.location.href = url;
-            break;
-    }
+const pv =
+await getState("sensor.pv_power");
+
+if(pv){
+document.getElementById("pvPower").innerText =
+pv.state + " W";
+}
+
+const gate =
+await getState("binary_sensor.gate");
+
+if(gate){
+document.getElementById("gateState").innerText =
+gate.state;
+}
+
+}
+
+refreshHA();
+
+setInterval(
+refreshHA,
+30000
+);
+
+/***********************
+ APLIKACJE
+************************/
+
+const tiles =
+document.querySelectorAll('.tile');
+
+let selected = 0;
+
+function activate(index){
+
+tiles.forEach(
+t => t.classList.remove("active")
+);
+
+tiles[index].classList.add("active");
+
+selected = index;
+
+}
+
+document.addEventListener(
+'keydown',
+(e)=>{
+
+if(e.key==="ArrowRight"){
+
+activate((selected+1)%tiles.length);
+
+}
+
+if(e.key==="ArrowLeft"){
+
+activate(
+(selected-1+tiles.length)%tiles.length
+);
+
+}
+
+if(e.key==="Enter"){
+
+const tile = tiles[selected];
+const url = tile.dataset.url;
+
+if(url){
+window.location.href = url;
+}
+
+}
+
+}
+);
+
+tiles.forEach((tile,index)=>{
+
+tile.addEventListener(
+'mouseenter',
+()=>activate(index)
+);
+
+tile.addEventListener(
+'click',
+()=>{
+
+if(tile.dataset.url){
+
+window.location.href =
+tile.dataset.url;
+
+}
+
+}
+);
+
 });
 
-apps.forEach((app, index) => {
-
-    app.addEventListener('click', () => {
-        const url = app.dataset.url;
-        window.location.href = url;
-    });
-
-    app.addEventListener('mouseenter', () => {
-        setActive(index);
-    });
-
-});
 </script>
 
 </body>
