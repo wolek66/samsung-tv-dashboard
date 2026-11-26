@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart TV Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.clock {
+    font-size: clamp(100px, 12vw, 220px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+
+.date {
+    margin-top: 10px;
+    font-size: clamp(24px, 2vw, 40px);
+    color: #cbd5e1;
+    margin-bottom: 60px;
+}
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(160px, 240px));
+    gap: 25px;
+}
+
+.app {
+    height: 150px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all .25s ease;
+}
+
+.app:hover,
+.app.active {
+    transform: scale(1.08);
+    border-color: #60a5fa;
+    box-shadow: 0 0 30px rgba(96,165,250,.45);
+}
+
+.youtube {
+    color: #ff4444;
+}
+
+.netflix {
+    color: #e50914;
+}
+
+.spotify {
+    color: #1db954;
+}
+
+.tidal {
+    color: #ffffff;
+}
+
+.canal {
+    color: #00bfff;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    color: #94a3b8;
+    font-size: 18px;
+}
+
+@media (max-width: 1400px) {
+    .apps {
+        grid-template-columns: repeat(3, 220px);
+    }
+}
+
+@media (max-width: 900px) {
+    .apps {
+        grid-template-columns: repeat(2, 200px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="clock" class="clock">00:00</div>
+    <div id="date" class="date">Ładowanie...</div>
+
+    <div class="apps">
+
+        <div class="app youtube active"
+             data-url="https://www.youtube.com/tv">
+            YouTube
+        </div>
+
+        <div class="app netflix"
+             data-url="https://www.netflix.com">
+            Netflix
+        </div>
+
+        <div class="app spotify"
+             data-url="https://open.spotify.com">
+            Spotify
+        </div>
+
+        <div class="app tidal"
+             data-url="https://listen.tidal.com">
+            Tidal
+        </div>
+
+        <div class="app canal"
+             data-url="https://www.canalplus.com">
+            CANAL+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Smart TV Dashboard
+</div>
+
+<script>
+const clock = document.getElementById('clock');
+const dateElement = document.getElementById('date');
+
+function updateTime() {
+    const now = new Date();
+
+    clock.textContent =
+        now.toLocaleTimeString('pl-PL', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+    dateElement.textContent =
+        now.toLocaleDateString('pl-PL', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+}
+
+updateTime();
+setInterval(updateTime, 1000);
+
+const apps = document.querySelectorAll('.app');
+let selectedIndex = 0;
+
+function setActive(index) {
+    apps.forEach(a => a.classList.remove('active'));
+    apps[index].classList.add('active');
+    selectedIndex = index;
+}
+
+document.addEventListener('keydown', e => {
+
+    switch(e.key) {
+
+        case 'ArrowRight':
+            setActive((selectedIndex + 1) % apps.length);
+            break;
+
+        case 'ArrowLeft':
+            setActive(
+                (selectedIndex - 1 + apps.length) % apps.length
+            );
+            break;
+
+        case 'Enter':
+            const url = apps[selectedIndex].dataset.url;
+            window.location.href = url;
+            break;
+    }
+});
+
+apps.forEach((app, index) => {
+
+    app.addEventListener('click', () => {
+        const url = app.dataset.url;
+        window.location.href = url;
+    });
+
+    app.addEventListener('mouseenter', () => {
+        setActive(index);
+    });
+
+});
+</script>
+
+</body>
+</html>
